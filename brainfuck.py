@@ -147,3 +147,29 @@ def encode_to_brainfuck(message: str) -> str:
         current_val = target_val
         
     return "".join(code_parts)
+
+if __name__ == "__main__":
+    import argparse
+    import sys
+
+    parser = argparse.ArgumentParser(description="Interpréteur et Encodeur Brainfuck")
+    group = parser.add_mutually_exclusive_group(required=True)
+    group.add_argument("-r", "--run", help="Exécuter le code Brainfuck spécifié")
+    group.add_argument("-e", "--encode", help="Encoder le message texte spécifié en Brainfuck")
+    group.add_argument("-f", "--file", help="Exécuter le code Brainfuck à partir d'un fichier")
+    parser.add_argument("-i", "--input", default="", help="Données d'entrée pour l'instruction ','")
+
+    args = parser.parse_args()
+
+    if args.run:
+        print(run_brainfuck(args.run, args.input))
+    elif args.file:
+        try:
+            with open(args.file, "r", encoding="utf-8") as f:
+                code = f.read()
+            print(run_brainfuck(code, args.input))
+        except FileNotFoundError:
+            print(f"Erreur : Le fichier '{args.file}' est introuvable.", file=sys.stderr)
+            sys.exit(1)
+    elif args.encode:
+        print(encode_to_brainfuck(args.encode))

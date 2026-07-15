@@ -4,3 +4,6 @@
 - [x] Créer les tests unitaires dans `test_brainfuck.py`
 - [x] Lancer les tests et valider le bon fonctionnement
 - [x] Rédiger le walkthrough.md
+- [x] Créer le README.md
+- [x] Décoder et résoudre l'Exo7
+
